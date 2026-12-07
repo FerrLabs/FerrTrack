@@ -4,6 +4,12 @@ All notable changes to `ferrtrack-mcp` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [10.19.1] - 2026-12-07
+
+### Refactoring
+
+- refactor(mcp): map agent launch errors with the shared helper (#90)
+
 ## [10.19.0] - 2026-12-07
 
 ### Features
