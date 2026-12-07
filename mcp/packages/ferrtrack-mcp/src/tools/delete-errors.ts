@@ -17,12 +17,14 @@ const MESSAGES: Readonly<Record<string, string>> = {
 export async function withMappedErrors<T>(
   messages: Readonly<Record<string, string>>,
   action: () => Promise<T>,
+  { keepApiMessage = false }: { keepApiMessage?: boolean } = {},
 ): Promise<T> {
   try {
     return await action();
   } catch (error) {
     if (error instanceof ApiRequestError && error.code !== undefined) {
-      const message = messages[error.code];
+      const mapped = messages[error.code];
+      const message = keepApiMessage ? [error.message, mapped].filter(Boolean).join('. ') : mapped;
       if (message !== undefined) {
         throw new Error(`${error.code} (HTTP ${error.status}): ${message}`, { cause: error });
       }

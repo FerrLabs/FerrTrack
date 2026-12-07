@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { ApiRequestError, getToken, type McpServer, toToolText } from '@ferrlabs/mcp-core';
+import { getToken, type McpServer, toToolText } from '@ferrlabs/mcp-core';
 import { trackRequest } from '../api-base.js';
+import { withMappedErrors } from './delete-errors.js';
 
 const MAX_LAUNCH_REPOS = 5;
 
@@ -13,16 +14,6 @@ const LAUNCH_HINTS: Readonly<Record<string, string>> = {
     'An organization owner or admin has to connect FerrFleet and choose the agent or workflow in the FerrTrack settings.',
   TOKEN_SCOPE_REQUIRED: 'Use a token that grants the issues:write scope.',
 };
-
-async function withLaunchHints<T>(action: () => Promise<T>): Promise<T> {
-  try {
-    return await action();
-  } catch (error) {
-    if (!(error instanceof ApiRequestError) || error.code === undefined) throw error;
-    const detail = [error.message, LAUNCH_HINTS[error.code]].filter(Boolean).join('. ');
-    throw new Error(`${error.code} (HTTP ${error.status}): ${detail}`, { cause: error });
-  }
-}
 
 function issuePath(issueRef: string, resource: string): string {
   return `/issues/${encodeURIComponent(issueRef)}/${resource}`;
@@ -45,12 +36,15 @@ export function registerAgentRunTools(server: McpServer) {
     },
     async ({ issue_ref, repos }) => {
       const token = await getToken();
-      const launched = await withLaunchHints(() =>
-        trackRequest<unknown>(issuePath(issue_ref, 'agent-runs'), {
-          token,
-          method: 'POST',
-          body: { repos },
-        }),
+      const launched = await withMappedErrors(
+        LAUNCH_HINTS,
+        () =>
+          trackRequest<unknown>(issuePath(issue_ref, 'agent-runs'), {
+            token,
+            method: 'POST',
+            body: { repos },
+          }),
+        { keepApiMessage: true },
       );
       return {
         content: [{ type: 'text' as const, text: toToolText(launched) }],
