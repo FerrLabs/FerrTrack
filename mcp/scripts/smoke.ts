@@ -40,6 +40,8 @@ const SERVERS: ServerUnderTest[] = [
       'update_issue',
       'plan_next_cycle',
       'delete_cycle',
+      'launch_agent_run',
+      'get_agent_runs',
     ],
     expectedResourceTemplates: ['ferrtrack://project/{slug}/issues'],
     expectedPrompts: ['triage_backlog'],

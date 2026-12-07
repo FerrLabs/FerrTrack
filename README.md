@@ -20,7 +20,7 @@ This repository holds the open source parts of FerrTrack. For now that is the MC
 
 ## MCP server
 
-Tools cover projects, issues and their links, comments, cycles (including `plan_next_cycle`), milestones, users and search. Deletions are marked destructive so clients can ask for confirmation. A `triage_backlog` prompt walks a project's open issues and proposes a decision per issue without applying anything, and the `ferrtrack://project/{slug}/issues` resource exposes a project's open issues.
+Tools cover projects, issues and their links, comments, cycles (including `plan_next_cycle`), milestones, users, search and FerrFleet agent runs. Deletions are marked destructive so clients can ask for confirmation. A `triage_backlog` prompt walks a project's open issues and proposes a decision per issue without applying anything, and the `ferrtrack://project/{slug}/issues` resource exposes a project's open issues.
 
 ### Install
 

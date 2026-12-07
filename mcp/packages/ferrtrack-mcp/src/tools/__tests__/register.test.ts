@@ -32,6 +32,8 @@ const NEW: Record<string, string[]> = {
   delete_issue_dependency: ['dependency_id', 'issue_ref'],
   get_issue_metadata: ['issue_ref'],
   set_issue_metadata: ['delete', 'issue_ref', 'set'],
+  launch_agent_run: ['issue_ref', 'repos'],
+  get_agent_runs: ['issue_ref'],
 };
 
 describe('register', async () => {
