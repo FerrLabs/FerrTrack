@@ -33,6 +33,7 @@ const READ_ONLY = [
   'list_milestones',
   'list_track_users',
   'search_track',
+  'get_agent_runs',
 ];
 
 describe('tool annotations', async () => {
@@ -45,6 +46,7 @@ describe('tool annotations', async () => {
   const { registerCycleTools } = await import('../cycles.js');
   const { registerMilestoneTools } = await import('../milestones.js');
   const { registerSearchTools } = await import('../search.js');
+  const { registerAgentRunTools } = await import('../agent-runs.js');
   registerProjectTools(mockServer);
   registerIssueDetailsTool(mockServer);
   registerIssueTools(mockServer);
@@ -54,6 +56,7 @@ describe('tool annotations', async () => {
   registerCycleTools(mockServer);
   registerMilestoneTools(mockServer);
   registerSearchTools(mockServer);
+  registerAgentRunTools(mockServer);
 
   it.each(DESTRUCTIVE)('%s is marked destructive', (name) => {
     expect(annotations.get(name)?.destructiveHint).toBe(true);
@@ -74,6 +77,6 @@ describe('tool annotations', async () => {
   });
 
   it('covers every registered tool', () => {
-    expect(annotations.size).toBe(DESTRUCTIVE.length + READ_ONLY.length + 13);
+    expect(annotations.size).toBe(DESTRUCTIVE.length + READ_ONLY.length + 14);
   });
 });

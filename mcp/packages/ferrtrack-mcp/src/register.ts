@@ -2,6 +2,7 @@ import type { McpServer } from '@ferrlabs/mcp-core';
 import { registerIssueDetailsTool } from './tools/issue-details.js';
 import { registerIssueTools } from './tools/issues.js';
 import { registerCommentTools } from './tools/comments.js';
+import { registerAgentRunTools } from './tools/agent-runs.js';
 import { registerIssueMetadataTools } from './tools/issue-metadata.js';
 import { registerDependencyTools } from './tools/dependencies.js';
 import { registerProjectTools } from './tools/projects.js';
@@ -18,6 +19,7 @@ export function register(server: McpServer): void {
   registerCommentTools(server);
   registerIssueMetadataTools(server);
   registerDependencyTools(server);
+  registerAgentRunTools(server);
   registerCycleTools(server);
   registerMilestoneTools(server);
   registerSearchTools(server);
