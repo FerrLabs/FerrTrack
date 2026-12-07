@@ -4,6 +4,16 @@ All notable changes to `ferrtrack-mcp` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [10.19.0] - 2026-12-07
+
+### Features
+
+- feat(mcp): launch a FerrFleet agent on an issue and read its runs (#89)
+
+### Bug Fixes
+
+- fix(mcp): install corepack so the server image builds again (#88)
+
 ## [10.18.2] - 2026-12-04
 
 ### Bug Fixes
