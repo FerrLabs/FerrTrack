@@ -4,6 +4,12 @@ All notable changes to `ferrtrack-mcp` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [10.20.0] - 2026-12-09
+
+### Features
+
+- feat(mcp): link projects to GitHub repos and SonarQube projects (TRACK-382) (#93)
+
 ## [10.19.1] - 2026-12-07
 
 ### Refactoring
