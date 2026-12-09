@@ -4,6 +4,10 @@ import { trackRequest } from '../api-base.js';
 import { withMappedErrors } from './delete-errors.js';
 
 const ISSUE_TYPES = ['BUG', 'VULNERABILITY', 'CODE_SMELL'] as const;
+const TYPE_ALTERNATIVES = ISSUE_TYPES.join('|');
+const TYPES_PATTERN = new RegExp(
+  String.raw`^(${TYPE_ALTERNATIVES})(\s*,\s*(${TYPE_ALTERNATIVES}))*$`,
+);
 const SEVERITIES = ['INFO', 'MINOR', 'MAJOR', 'CRITICAL', 'BLOCKER'] as const;
 
 const ADMIN_ERRORS: Readonly<Record<string, string>> = {
@@ -48,8 +52,9 @@ export function registerSonarqubeTools(server: McpServer) {
       if (page !== undefined) params.set('page', String(page));
       if (project !== undefined) params.set('project', project);
       const query = params.toString();
+      const path = query === '' ? '/sonarqube/projects' : `/sonarqube/projects?${query}`;
       const projects = await withMappedErrors(ADMIN_ERRORS, () =>
-        trackRequest<unknown>(`/sonarqube/projects${query === '' ? '' : `?${query}`}`, { token }),
+        trackRequest<unknown>(path, { token }),
       );
       return { content: [{ type: 'text' as const, text: toToolText(projects) }] };
     },
@@ -81,10 +86,7 @@ export function registerSonarqubeTools(server: McpServer) {
         .describe('Key from list_available_sonarqube_projects'),
       types: z
         .string()
-        .regex(
-          new RegExp(`^(${ISSUE_TYPES.join('|')})(\\s*,\\s*(${ISSUE_TYPES.join('|')}))*$`),
-          `types must be a comma separated list of ${ISSUE_TYPES.join(', ')}`,
-        )
+        .regex(TYPES_PATTERN, `types must be a comma separated list of ${ISSUE_TYPES.join(', ')}`)
         .optional()
         .describe('Comma separated: BUG, VULNERABILITY, CODE_SMELL'),
       min_severity: z.enum(SEVERITIES).optional().describe('Lowest severity to import'),
