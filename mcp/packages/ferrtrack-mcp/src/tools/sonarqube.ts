@@ -111,31 +111,25 @@ export function registerSonarqubeTools(server: McpServer) {
 
   server.tool(
     'unlink_project_sonarqube',
-    'Unlink SonarQube from a FerrTrack project. With sonar_project_key (from get_project_sonarqube) only that link is removed; without it every SonarQube link of the project is removed. Already imported issues are kept. Removing links needs an organization owner or admin user token.',
+    'Unlink one SonarQube project from a FerrTrack project by its sonar_project_key (from get_project_sonarqube). Already imported issues are kept. Removing a link needs an organization owner or admin user token.',
     {
       project_slug: z.string().min(1).describe('Project slug'),
-      sonar_project_key: z
-        .string()
-        .min(1)
-        .optional()
-        .describe('Key of the link to remove; omit to remove all links'),
+      sonar_project_key: z.string().min(1).describe('Key of the link to remove'),
     },
     { destructiveHint: true },
     async ({ project_slug, sonar_project_key }) => {
       const token = await getToken();
-      const query =
-        sonar_project_key === undefined ? '' : `?key=${encodeURIComponent(sonar_project_key)}`;
       await withMappedErrors(UNLINK_ERRORS, () =>
-        trackRequest<void>(`${projectPath(project_slug)}${query}`, { token, method: 'DELETE' }),
+        trackRequest<void>(
+          `${projectPath(project_slug)}?key=${encodeURIComponent(sonar_project_key)}`,
+          { token, method: 'DELETE' },
+        ),
       );
       return {
         content: [
           {
             type: 'text' as const,
-            text:
-              sonar_project_key === undefined
-                ? `SonarQube links removed from ${project_slug}.`
-                : `SonarQube link ${sonar_project_key} removed from ${project_slug}.`,
+            text: `SonarQube link ${sonar_project_key} removed from ${project_slug}.`,
           },
         ],
       };

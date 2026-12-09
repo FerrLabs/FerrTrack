@@ -41,7 +41,7 @@ function failure(status: number, code: string, error = 'api said no'): Response 
 }
 
 function lastCall(): { url: string; method: string; body: unknown } {
-  const [url, init] = mockFetch.mock.calls[0];
+  const [url, init] = mockFetch.mock.lastCall!;
   return {
     url: String(url),
     method: init.method ?? 'GET',
@@ -200,14 +200,11 @@ describe('sonarqube link tools', () => {
     expect(result.content[0].text).toBe('SonarQube link org:repo removed from ft.');
   });
 
-  it('unlink_project_sonarqube without a key removes all links', async () => {
-    mockFetch.mockResolvedValue(noContent());
-
-    const result = await handlers.get('unlink_project_sonarqube')!({ project_slug: 'ft' });
-
-    expect(lastCall().url).toBe(`${TRACK}/projects/ft/sonarqube`);
-    expect(lastCall().method).toBe('DELETE');
-    expect(result.content[0].text).toBe('SonarQube links removed from ft.');
+  it('unlink_project_sonarqube requires a key so it cannot remove every link', () => {
+    const { sonar_project_key } = schemas.get('unlink_project_sonarqube')!;
+    expect(sonar_project_key.safeParse(undefined).success).toBe(false);
+    expect(sonar_project_key.safeParse('').success).toBe(false);
+    expect(sonar_project_key.safeParse('k').success).toBe(true);
   });
 
   it.each([
@@ -227,8 +224,8 @@ describe('sonarqube link tools', () => {
   it('unlink_project_sonarqube passes a plain 403 through', async () => {
     mockFetch.mockResolvedValue(failure(403, 'FORBIDDEN', 'not allowed'));
 
-    await expect(handlers.get('unlink_project_sonarqube')!({ project_slug: 'ft' })).rejects.toThrow(
-      'not allowed',
-    );
+    await expect(
+      handlers.get('unlink_project_sonarqube')!({ project_slug: 'ft', sonar_project_key: 'k' }),
+    ).rejects.toThrow('not allowed');
   });
 });

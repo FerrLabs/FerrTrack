@@ -41,7 +41,7 @@ function failure(status: number, code: string, error = 'api said no'): Response 
 }
 
 function lastCall(): { url: string; method: string; body: unknown } {
-  const [url, init] = mockFetch.mock.calls[0];
+  const [url, init] = mockFetch.mock.lastCall!;
   return {
     url: String(url),
     method: init.method ?? 'GET',
