@@ -16,6 +16,8 @@ const DESTRUCTIVE = [
   'delete_issue',
   'delete_issue_comment',
   'delete_issue_dependency',
+  'unlink_project_github_repo',
+  'unlink_project_sonarqube',
   'delete_cycle',
   'delete_milestone',
 ];
@@ -26,6 +28,10 @@ const READ_ONLY = [
   'get_issue',
   'list_issue_links',
   'list_issue_dependencies',
+  'list_available_github_repos',
+  'list_project_github_repos',
+  'list_available_sonarqube_projects',
+  'get_project_sonarqube',
   'list_issue_comments',
   'get_issue_metadata',
   'list_cycles',
@@ -45,6 +51,8 @@ describe('tool annotations', async () => {
   const { registerIssueMetadataTools } = await import('../issue-metadata.js');
   const { registerCycleTools } = await import('../cycles.js');
   const { registerMilestoneTools } = await import('../milestones.js');
+  const { registerGithubRepoTools } = await import('../github-repos.js');
+  const { registerSonarqubeTools } = await import('../sonarqube.js');
   const { registerSearchTools } = await import('../search.js');
   const { registerAgentRunTools } = await import('../agent-runs.js');
   registerProjectTools(mockServer);
@@ -55,6 +63,8 @@ describe('tool annotations', async () => {
   registerIssueMetadataTools(mockServer);
   registerCycleTools(mockServer);
   registerMilestoneTools(mockServer);
+  registerGithubRepoTools(mockServer);
+  registerSonarqubeTools(mockServer);
   registerSearchTools(mockServer);
   registerAgentRunTools(mockServer);
 
@@ -77,6 +87,6 @@ describe('tool annotations', async () => {
   });
 
   it('covers every registered tool', () => {
-    expect(annotations.size).toBe(DESTRUCTIVE.length + READ_ONLY.length + 14);
+    expect(annotations.size).toBe(DESTRUCTIVE.length + READ_ONLY.length + 16);
   });
 });

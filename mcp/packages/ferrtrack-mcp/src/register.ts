@@ -8,6 +8,8 @@ import { registerDependencyTools } from './tools/dependencies.js';
 import { registerProjectTools } from './tools/projects.js';
 import { registerCycleTools } from './tools/cycles.js';
 import { registerMilestoneTools } from './tools/milestones.js';
+import { registerGithubRepoTools } from './tools/github-repos.js';
+import { registerSonarqubeTools } from './tools/sonarqube.js';
 import { registerSearchTools } from './tools/search.js';
 import { registerIssueResources } from './resources/issues.js';
 import { registerTriagePrompt } from './prompts/triage.js';
@@ -22,6 +24,8 @@ export function register(server: McpServer): void {
   registerAgentRunTools(server);
   registerCycleTools(server);
   registerMilestoneTools(server);
+  registerGithubRepoTools(server);
+  registerSonarqubeTools(server);
   registerSearchTools(server);
   registerIssueResources(server);
   registerTriagePrompt(server);
