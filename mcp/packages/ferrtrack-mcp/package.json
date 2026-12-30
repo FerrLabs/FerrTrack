@@ -1,6 +1,6 @@
 {
   "name": "@ferrtrack/mcp",
-  "version": "10.20.0",
+  "version": "10.20.1",
   "description": "Model Context Protocol server for FerrTrack: issues, labels, comments",
   "license": "MPL-2.0",
   "type": "module",
@@ -22,7 +22,7 @@
     "model-context-protocol"
   ],
   "dependencies": {
-    "@ferrlabs/mcp-core": "^10.17.5",
+    "@ferrlabs/mcp-core": "^10.19.1",
     "zod": "^4.3.6"
   },
   "scripts": {
