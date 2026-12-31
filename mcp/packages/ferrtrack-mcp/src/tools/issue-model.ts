@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const ISSUE_PRIORITIES = ['none', 'low', 'medium', 'high', 'urgent'] as const;
+const ISSUE_PRIORITIES = ['none', 'low', 'medium', 'high', 'urgent'] as const;
 
 export interface Issue {
   id: string;
