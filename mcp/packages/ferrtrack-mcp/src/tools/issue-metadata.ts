@@ -7,7 +7,7 @@ const KEY_PATTERN = /^[a-z0-9]+(\.[a-z0-9_-]+)+$/;
 const MAX_KEY_LENGTH = 64;
 const MAX_KEYS_PER_CALL = 64;
 
-export const KEY_MESSAGE =
+const KEY_MESSAGE =
   'metadata key is invalid: use lowercase namespaced keys like `ferrfleet.triage.fingerprint` (pattern ^[a-z0-9]+(\\.[a-z0-9_-]+)+$, at most 64 characters)';
 
 const key = z.string().max(MAX_KEY_LENGTH, KEY_MESSAGE).regex(KEY_PATTERN, KEY_MESSAGE);
@@ -51,7 +51,7 @@ const ERRORS: Readonly<Record<string, string>> = {
     'The token in use lacks the scope required to edit issues. Use a token that grants it.',
 };
 
-export function buildPatch(
+function buildPatch(
   set: Record<string, unknown> = {},
   remove: string[] = [],
 ): Record<string, unknown> {
